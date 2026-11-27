@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verdict Friday — 37 real Black Friday deals, each judged</title>
+  <meta name="description" content="37 real Black Friday 2026 deals from Amazon, Best Buy, Target, Walmart and Disney+, each checked on 27 Nov 2026 and given an honest verdict: REAL DEAL, SOLID, FAIR or MEH.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="kicker">Black Friday 2026 · Checked 27 Nov 2026</p>
+    <h1>VERDICT <span>FRIDAY</span></h1>
+    <p class="tagline">37 real Black Friday deals. Every one checked today — and every one judged: is it really a deal, or just a sticker?</p>
+    <dl class="stats">
+      <div><dt>Deals checked</dt><dd id="stat-deals">37</dd></div>
+      <div><dt>Categories</dt><dd id="stat-categories">7</dd></div>
+      <div><dt>Stores</dt><dd id="stat-stores">5</dd></div>
+      <div><dt>Total savings</dt><dd id="stat-savings">$5,161</dd></div>
+      <div><dt>REAL DEAL verdicts</dt><dd id="stat-real">22</dd></div>
+    </dl>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Find a deal">
+      <div class="toolbar-row">
+        <label class="search-label" for="search">Search deals</label>
+        <input id="search" type="search" placeholder="Try “AirPods”, “Dyson”, “TV”…" autocomplete="off">
+      </div>
+      <div class="toolbar-row controls">
+        <label>Store
+          <select id="store-filter"></select>
+        </label>
+        <label>Minimum discount
+          <select id="min-discount">
+            <option value="0">Any discount</option>
+            <option value="20">20% off or more</option>
+            <option value="40">40% off or more</option>
+            <option value="50">50% off or more</option>
+          </select>
+        </label>
+        <label>Sort by
+          <select id="sort-order">
+            <option value="best">Best verdict first</option>
+            <option value="pct">Biggest % off</option>
+            <option value="saving">Biggest $ saving</option>
+            <option value="price">Lowest price</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+        <button id="clear-filters" type="button">Clear filters</button>
+      </div>
+      <div id="category-pills" class="pills" role="group" aria-label="Category"></div>
+      <p id="result-count" class="result-count" aria-live="polite">Showing 37 of 37 deals</p>
+    </section>
+
+    <section aria-label="Deals">
+      <div id="deal-grid" class="deal-grid"></div>
+    </section>
+
+    <section class="compare" aria-label="Same product, two stores">
+      <h2>Same product, two stores</h2>
+      <p class="section-intro">The same deal at two stores is rarely the same price. Here is what the head-to-head actually says.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Product</th><th scope="col">Store A</th><th scope="col">Store B</th><th scope="col">Winner</th></tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="traps" aria-label="Trap wall">
+      <h2>The Trap Wall</h2>
+      <p class="section-intro">Not every “deal” is a deal. Three things we caught while checking prices — so you do not pay for them.</p>
+      <div id="trap-wall" class="trap-grid"></div>
+    </section>
+
+    <section class="how" aria-label="How verdicts work">
+      <h2>How a verdict is earned</h2>
+      <ul class="verdict-scale">
+        <li><span class="verdict verdict-real-deal">REAL DEAL</span> 40% off or more — a genuine blowout.</li>
+        <li><span class="verdict verdict-solid">SOLID</span> 20–39% off — a strong, honest cut.</li>
+        <li><span class="verdict verdict-fair">FAIR</span> 10–19% off — worth having, not worth rushing for.</li>
+        <li><span class="verdict verdict-meh">MEH</span> Under 10% — a real cut, but a small one.</li>
+      </ul>
+      <p>The verdict is calculated from the sale price and the usual price the store itself lists — never typed in by hand — so the discount, the saving and the verdict can never disagree. Each card names where its price was read and when.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>How these deals were checked.</strong> Every price on this page was read on 27 November 2026 from the retailer's own Black Friday listing or from a deals report that names the store and the price. Prices can change by the hour and stock runs out — check the price at the store before you pay. Store links open the product's search results at that store.</p>
+    <p>Verdict Friday is an independent deal finder. It is not affiliated with Amazon, Best Buy, Target, Walmart, Disney+, Nintendo, Sony, Apple, Samsung, Dyson, KitchenAid, LEGO or any other brand named here. Product and store names belong to their owners.</p>
+  </footer>
+
+  <dialog id="deal-modal" class="deal-modal">
+    <button id="modal-close" type="button" aria-label="Close">✕</button>
+    <div id="modal-body"></div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
